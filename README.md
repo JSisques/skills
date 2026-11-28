@@ -19,6 +19,7 @@ Each skill is a directory copied as-is into the agent's skills folder. See [docs
 | `atomic-task-decomposition` | Splitting large work into atomic units inside an ODD feature document |
 | `branch-pr` | Preparing a branch and opening a conventional GitHub PR |
 | `branch-pr-preparer` | Approval-gated branch + PR drafting on top of `branch-pr` |
+| `cv-builder` | Building a general ATS-friendly CV in Spanish and English (Markdown + PDF) |
 | `github-repo-setup` | Baseline GitHub settings: squash merge, branch protection, required checks |
 | `linkedin-copywriter` | Personal-brand LinkedIn posts for a developer/architect |
 | `pr-convention-review` | Reviewing a PR against team conventions, publishing only after approval |
