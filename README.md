@@ -1,5 +1,7 @@
 # @jsisques/skills
 
+[![CI](https://github.com/JSisques/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/JSisques/skills/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/@jsisques/skills)](https://www.npmjs.com/package/@jsisques/skills) [![License](https://img.shields.io/github/license/JSisques/skills)](LICENSE)
+
 Personal agent skills, versioned in one place and installable into OpenCode, Claude Code, Codex, or any tool that reads `.agents/skills`.
 
 ## Quick path
@@ -33,6 +35,10 @@ Each skill is a directory copied as-is into the agent's skills folder. See [docs
 ## Documentation
 
 - [docs/](docs/README.md): architecture, CLI, authoring skills, releases.
+
+## Contributing
+
+Run `npm test` before committing and use Conventional Commits. See [docs/authoring-skills.md](docs/authoring-skills.md) to add or change a skill.
 
 ## License
 
