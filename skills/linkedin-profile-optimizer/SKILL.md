@@ -18,6 +18,7 @@ Use when the user asks to optimize, rewrite, or review their own LinkedIn profil
 - Never name or quote third parties (colleagues, reference profiles) in the output; client or employer names only if the user already shows them publicly.
 - Profile language as the user requests; default neutral professional Spanish, no regional slang.
 - No AI-slop: no "apasionado", "proactivo", "orientado a resultados", buzzword stacks, rhetorical triplets, symmetric bullets, emoji bullets.
+- No em dashes (—) or en dashes (–) anywhere: they read as AI-generated. Separate with `·`, a comma, or a colon; use a plain hyphen for date ranges.
 - Tech stack is supporting evidence, never the lead.
 - LinkedIn blocks automated fetching: ask the user to paste profile text or a CV; never scrape or bypass.
 
