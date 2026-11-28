@@ -32,6 +32,16 @@ Do NOT activate for:
 - Writing review comments on someone else's PR.
 - Work that has no git repository or no GitHub remote. Report the blocker instead of activating.
 
+## Writing style
+
+Load the `natural-writing` skill before drafting any text (install it with `npx @jsisques/skills add natural-writing` if it is missing). Without it, apply at least:
+
+- No invented facts; one concrete fact beats any adjective.
+- No em dashes (—) or en dashes (–).
+- No AI vocabulary: potenciar, impulsar, clave, crucial, apasionado, proactivo; delve, leverage, robust, seamless, showcase.
+- No formula rhythms: forced triplets, "no es X, es Y", staccato fragments, "¿El resultado?", trailing gerund analysis, generic closers.
+- Sentence-case Spanish headings, no emoji bullets, no chat residue ("Aquí tienes", "Espero que te sirva").
+
 ## Instructions
 
 Follow these steps in order. Do not skip a step, and do not reorder the approval gate.

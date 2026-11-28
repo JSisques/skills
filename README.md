@@ -23,6 +23,7 @@ Each skill is a directory copied as-is into the agent's skills folder. See [docs
 | `github-repo-setup` | Baseline GitHub settings: squash merge, branch protection, required checks |
 | `linkedin-copywriter` | Personal-brand LinkedIn posts for a developer/architect |
 | `linkedin-profile-optimizer` | Rewriting LinkedIn profile sections with verifiable facts for recruiters and clients |
+| `natural-writing` | Writing or reviewing Spanish/English text so it does not read as AI-generated; loaded by the other writing skills |
 | `pr-convention-review` | Reviewing a PR against team conventions, publishing only after approval |
 | `pr-review` | Reviewing a GitHub PR and publishing comments with `gh` after approval |
 | `socratic-method` | Learning through guided questions instead of direct answers |

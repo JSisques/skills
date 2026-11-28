@@ -7,7 +7,7 @@
       "path": "src/example.ts",
       "line": 42,
       "side": "RIGHT",
-      "body": "**blocker** — <finding>\n\nRule: <convention or evidence>"
+      "body": "**blocker**: <finding>\n\nRule: <convention or evidence>"
     }
   ]
 }

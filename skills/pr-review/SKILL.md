@@ -20,6 +20,16 @@ Load when the user asks to review a GitHub pull request given by number or URL.
 - Publish as one review with `event: "COMMENT"`; never `APPROVE` or `REQUEST_CHANGES` unless the user asks.
 - Write review comments in the language of the PR description unless the user says otherwise.
 
+## Writing style
+
+Load the `natural-writing` skill before drafting any text (install it with `npx @jsisques/skills add natural-writing` if it is missing). Without it, apply at least:
+
+- No invented facts; one concrete fact beats any adjective.
+- No em dashes (—) or en dashes (–).
+- No AI vocabulary: potenciar, impulsar, clave, crucial, apasionado, proactivo; delve, leverage, robust, seamless, showcase.
+- No formula rhythms: forced triplets, "no es X, es Y", staccato fragments, "¿El resultado?", trailing gerund analysis, generic closers.
+- Sentence-case Spanish headings, no emoji bullets, no chat residue ("Aquí tienes", "Espero que te sirva").
+
 ## Decision Gates
 
 | Conventions source (first found wins; project overrides global) | Use |
@@ -50,7 +60,7 @@ Load when the user asks to review a GitHub pull request given by number or URL.
 Draft:
 
 ```
-PR #<n> — <title>
+PR #<n>: <title>
 Conventions: <source path(s)>
 | # | Severity | path:line | Finding | Rule/evidence |
 Summary comment: <text>
@@ -60,4 +70,4 @@ End with: "Approve to publish, or tell me what to change/drop."
 
 ## References
 
-- `assets/review-payload.json` — `gh api` review payload template.
+- `assets/review-payload.json`: `gh api` review payload template.

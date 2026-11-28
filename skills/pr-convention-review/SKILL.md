@@ -34,6 +34,16 @@ Do NOT activate when:
 - The user only asks a factual question about a PR, such as its status, author, or CI result. Answer it directly with `gh` and do not run a full review.
 - The URL points to a GitLab, Bitbucket, or other non-GitHub host. Say that this skill only supports GitHub.
 
+## Writing style
+
+Load the `natural-writing` skill before drafting any text (install it with `npx @jsisques/skills add natural-writing` if it is missing). Without it, apply at least:
+
+- No invented facts; one concrete fact beats any adjective.
+- No em dashes (—) or en dashes (–).
+- No AI vocabulary: potenciar, impulsar, clave, crucial, apasionado, proactivo; delve, leverage, robust, seamless, showcase.
+- No formula rhythms: forced triplets, "no es X, es Y", staccato fragments, "¿El resultado?", trailing gerund analysis, generic closers.
+- Sentence-case Spanish headings, no emoji bullets, no chat residue ("Aquí tienes", "Espero que te sirva").
+
 ## Instructions
 
 ### 1. Resolve the target
@@ -112,14 +122,14 @@ Mark a finding as `uncertain` when it depends on code you could not see. Never p
 Show the user the complete draft before any publishing. Use this structure:
 
 ```
-## Review draft — <owner>/<repo>#<n> @ <short head SHA>
+## Review draft: <owner>/<repo>#<n> @ <short head SHA>
 Title: <title> | Author: <author> | +<additions>/-<deletions>, <changedFiles> files | CI: <summary>
 
 ### Summary
-<2–4 sentences: what the PR does, overall verdict>
+<2-4 sentences: what the PR does, overall verdict>
 
-### Findings (<count> — blocker: X, major: Y, minor: Z, nit: W)
-1. [blocker][security] src/auth/session.ts:42 — <defect>
+### Findings (<count>; blocker: X, major: Y, minor: Z, nit: W)
+1. [blocker][security] src/auth/session.ts:42: <defect>
    Evidence: `<quoted line>`
    Suggestion: <fix>
 ...
@@ -166,7 +176,7 @@ Call `mem_save` without being asked, before your final reply, when any of these 
 
 Save format:
 
-- `title`: verb plus what, for example `Reviewed acme/api#123 — 2 blockers (auth, tests)`
+- `title`: verb plus what, for example `Reviewed acme/api#123: 2 blockers (auth, tests)`
 - `type`: `discovery` for reviews and patterns, `preference` for user preferences, `pattern` for conventions
 - `topic_key`: `pr-review/<owner>/<repo>/<n>` for a specific PR, so later re-reviews update it in place; `pr-review/<owner>/<repo>/conventions` for conventions
 - `content`: What / Why / Where / Learned. Never include secrets, tokens, or quoted credential values from the diff.
