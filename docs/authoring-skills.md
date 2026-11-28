@@ -25,6 +25,10 @@ metadata:
 
 `name` and `description` are required and checked by `test/catalog.test.js`. The description is what agents read to decide whether to load the skill, so put trigger phrases first.
 
+## Skills that write text for people
+
+If the skill produces prose someone will read (posts, profiles, CVs, PR bodies, review comments), add a `## Writing style` section before `## Decision Gates` that loads `natural-writing` and keeps the five fallback rules. Copy it from `skills/cv-builder/SKILL.md`. Its output templates must not contain em or en dashes either.
+
 ## Optional files
 
 | Directory | Use for |

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readdirSync, existsSync } from 'node:fs';
+import { readdirSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { SKILLS_DIR, listSkills } from '../src/index.js';
 
@@ -11,6 +11,17 @@ const dirs = readdirSync(SKILLS_DIR, { withFileTypes: true })
 test('every skill directory has a SKILL.md', () => {
   for (const dir of dirs) {
     assert.ok(existsSync(join(SKILLS_DIR, dir, 'SKILL.md')), `${dir}/SKILL.md is missing`);
+  }
+});
+
+test('skills that load another bundled skill by name can find it in the catalog', () => {
+  const names = new Set(listSkills().map((skill) => skill.name));
+  for (const dir of dirs) {
+    const text = readFileSync(join(SKILLS_DIR, dir, 'SKILL.md'), 'utf8');
+    if (text.includes('## Writing style')) {
+      assert.ok(names.has('natural-writing'), `${dir} loads natural-writing, which is not bundled`);
+      assert.match(text, /`natural-writing`/, `${dir}: Writing style section must name natural-writing`);
+    }
   }
 });
 
