@@ -20,7 +20,7 @@ feat/fix commits merged to main
 
 ## One-time setup
 
-- [ ] **First publish by hand** (trusted publishing can only be configured for a package that exists):
+- [ ] **Publish 0.0.0 by hand** (trusted publishing can only be configured for a package that exists). The manifest starts at `0.0.0`, so the first release PR after merging `feat:` commits is `0.1.0`:
   ```bash
   npm login
   npm publish --access public
