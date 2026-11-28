@@ -27,6 +27,7 @@ Each skill is a directory copied as-is into the agent's skills folder. See [docs
 | `natural-writing` | Writing or reviewing Spanish/English text so it does not read as AI-generated; loaded by the other writing skills |
 | `pr-convention-review` | Reviewing a PR against team conventions, publishing only after approval |
 | `pr-review` | Reviewing a GitHub PR and publishing comments with `gh` after approval |
+| `readme-generator` | Writing or improving a repository README with badges built from real data |
 | `socratic-method` | Learning through guided questions instead of direct answers |
 
 ## Documentation
