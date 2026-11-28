@@ -18,7 +18,8 @@ Use when the user wants to create, rebuild, or improve their general CV. Not for
 - ATS-friendly: single column, standard section headings, no tables, icons, images, or text in headers/footers. Photo only if the user asks.
 - 1 page up to ~10 years of relevant experience, max 2 pages otherwise.
 - Exclude ID numbers, birth date, marital status, and full address unless the user asks; city + remote availability is enough.
-- English version is adapted, not literal: job titles, degree names, date format (`Mar 2024 – Present`), CEFR language levels.
+- English version is adapted, not literal: job titles, degree names, date format (`Mar 2024 - Present`), CEFR language levels.
+- No em dashes (—) or en dashes (–) anywhere: they read as AI-generated. Separate with `·`, a comma, or a colon; use a plain hyphen for date ranges.
 - Spanish: neutral professional register. No AI-slop ("apasionado", "proactivo", "orientado a resultados", buzzword stacks).
 - Reverse chronological order. Older or unrelated roles collapse to one line.
 

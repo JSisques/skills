@@ -9,22 +9,22 @@
 
 ## Experience
 
-### [Job Title] — [Company]
-[Mar 2024 – Present] · [City or Remote]
+### [Job Title] · [Company]
+[Mar 2024 - Present] · [City or Remote]
 
 [One context line: domain, client type, main stack.]
 
 - [Action verb] [what] [measurable result: how much, where]
 - [Action verb] [what] [measurable result]
 
-### [Previous Job Title] — [Company]
+### [Previous Job Title] · [Company]
 [Date range] · [City or Remote]
 
 - [Strongest achievement]
 
 ## Projects
 
-- **[Project name]** — [what it does, one result or usage figure] · [link]
+- **[Project name]:** [what it does, one result or usage figure] · [link]
 
 ## Skills
 
@@ -35,13 +35,13 @@
 
 ## Education
 
-- [Degree] — [Institution], [Year]
+- [Degree], [Institution], [Year]
 
 ## Certifications
 
-- [Certification] — [Issuer], [Year]
+- [Certification], [Issuer], [Year]
 
 ## Languages
 
-- [Spanish — Native]
-- [English — B2/C1 (CEFR)]
+- [Spanish: Native]
+- [English: B2/C1 (CEFR)]
