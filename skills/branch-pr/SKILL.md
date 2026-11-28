@@ -67,4 +67,4 @@ After creation: the PR URL only.
 
 ## References
 
-- `assets/pr-body.md` — default PR body template.
+- `assets/pr-body.md`: default PR body template.

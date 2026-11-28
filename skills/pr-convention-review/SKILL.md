@@ -122,14 +122,14 @@ Mark a finding as `uncertain` when it depends on code you could not see. Never p
 Show the user the complete draft before any publishing. Use this structure:
 
 ```
-## Review draft — <owner>/<repo>#<n> @ <short head SHA>
+## Review draft: <owner>/<repo>#<n> @ <short head SHA>
 Title: <title> | Author: <author> | +<additions>/-<deletions>, <changedFiles> files | CI: <summary>
 
 ### Summary
-<2–4 sentences: what the PR does, overall verdict>
+<2-4 sentences: what the PR does, overall verdict>
 
-### Findings (<count> — blocker: X, major: Y, minor: Z, nit: W)
-1. [blocker][security] src/auth/session.ts:42 — <defect>
+### Findings (<count>; blocker: X, major: Y, minor: Z, nit: W)
+1. [blocker][security] src/auth/session.ts:42: <defect>
    Evidence: `<quoted line>`
    Suggestion: <fix>
 ...
@@ -176,7 +176,7 @@ Call `mem_save` without being asked, before your final reply, when any of these 
 
 Save format:
 
-- `title`: verb plus what, for example `Reviewed acme/api#123 — 2 blockers (auth, tests)`
+- `title`: verb plus what, for example `Reviewed acme/api#123: 2 blockers (auth, tests)`
 - `type`: `discovery` for reviews and patterns, `preference` for user preferences, `pattern` for conventions
 - `topic_key`: `pr-review/<owner>/<repo>/<n>` for a specific PR, so later re-reviews update it in place; `pr-review/<owner>/<repo>/conventions` for conventions
 - `content`: What / Why / Where / Learned. Never include secrets, tokens, or quoted credential values from the diff.

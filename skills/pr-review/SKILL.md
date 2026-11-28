@@ -60,7 +60,7 @@ Load the `natural-writing` skill before drafting any text (install it with `npx 
 Draft:
 
 ```
-PR #<n> — <title>
+PR #<n>: <title>
 Conventions: <source path(s)>
 | # | Severity | path:line | Finding | Rule/evidence |
 Summary comment: <text>
@@ -70,4 +70,4 @@ End with: "Approve to publish, or tell me what to change/drop."
 
 ## References
 
-- `assets/review-payload.json` — `gh api` review payload template.
+- `assets/review-payload.json`: `gh api` review payload template.
