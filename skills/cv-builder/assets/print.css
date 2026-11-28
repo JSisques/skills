@@ -1,0 +1,73 @@
+/* Single-column, ATS-friendly A4 print style for cv.*.html */
+@page {
+  size: A4;
+  margin: 12mm 16mm;
+}
+
+html {
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 10pt;
+  line-height: 1.35;
+  color: #1a1a1a;
+}
+
+body {
+  max-width: 180mm;
+  margin: 0 auto;
+}
+
+h1 {
+  font-size: 20pt;
+  margin: 0 0 2pt;
+}
+
+h1 + p {
+  margin: 0 0 10pt;
+  color: #444;
+}
+
+h2 {
+  font-size: 11.5pt;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid #999;
+  padding-bottom: 2pt;
+  margin: 10pt 0 5pt;
+}
+
+h3 {
+  font-size: 10pt;
+  margin: 7pt 0 0;
+}
+
+h3 + p {
+  margin: 0 0 3pt;
+  color: #555;
+}
+
+p,
+ul {
+  margin: 0 0 4pt;
+}
+
+ul {
+  padding-left: 14pt;
+}
+
+li {
+  margin-bottom: 2pt;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h2,
+h3 {
+  break-after: avoid;
+}
+
+li {
+  break-inside: avoid;
+}
