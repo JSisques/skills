@@ -1,0 +1,13 @@
+{
+  "commit_id": "<headRefOid>",
+  "event": "COMMENT",
+  "body": "<summary: counts by severity, conventions source, findings outside the diff>",
+  "comments": [
+    {
+      "path": "src/example.ts",
+      "line": 42,
+      "side": "RIGHT",
+      "body": "**blocker** — <finding>\n\nRule: <convention or evidence>"
+    }
+  ]
+}
