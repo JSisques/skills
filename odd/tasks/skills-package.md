@@ -17,10 +17,11 @@ Branch: `feat/skills-package` (base `main`). Delivery: ask-on-risk. Test runner:
 - [x] T3 [S4] inline: CLI `list|add|remove` with tests — 46af587 (RED: MODULE_NOT_FOUND; GREEN: 16/16)
 - [x] T4 [S2] inline: docs/ and README — 734c49d
 - [x] T5 [S3] inline: CI + release-please + npm publish workflows — 5121297 (not yet run on GitHub)
-- [ ] T6 [S5] inline: push (user approval) + github-repo-setup — pending user approval to push
+- [x] T6 [S5] inline: push (user approval) + github-repo-setup — PR #1; merge settings + main protection verified
 
 ## Log
 
 - L1 (2026-11-28, user): "Te pongo en contexto, este repo va a servir para \"almacenar\" mis propias skills como C:\Users\Javi\.config\opencode\skills\atomic-task-decomposition, C:\Users\Javi\.config\opencode\skills\linkedin-copywriter, C:\Users\Javi\.config\opencode\skills\socratic-method etc etc, la idea es tener una carpeta skills/{nombre-skill}/SKILL.md, tambien necesitaria una carpeta docs donde definiremos todo y que utilices la skill de inicializacón del repo para ponerlo en marcha. Tambien deberíamos poder publicar esto como un \"paquete\" en npm por ejemplo con release please y comandos para añadir esas skills a opencode, claude etc etc"
 - L2 (2026-11-28, user answers): skills = the 8 listed in S1; npm name `@jsisques/skills`; agents = OpenCode, Claude Code, Codex, generic `.agents`.
 - L3: Node engine raised to >=22 (Node 20 is EOL). Publishing uses npm trusted publishing (OIDC); first 0.1.0 publish must be manual (docs/release.md). `npm test` 16/16, `npm pack --dry-run` 18 files. Next: push main + feature branch, open PR, let CI run, then github-repo-setup with the real check names.
+- L4 (2026-11-28, user): approved "Sí, todo" (push, PR, merge settings, main protection). Pushed main + feat/skills-package; PR https://github.com/JSisques/skills/pull/1; CI 4/4 pass. Verified: squash only, delete_branch_on_merge=true; main protection with the 4 `test (...)` checks, strict, enforce_admins=true, PR required. Pending (user-owned): merge PR #1, manual first `npm publish`, npm trusted publisher, "Allow GitHub Actions to create and approve pull requests" (currently false), optional RELEASE_PLEASE_TOKEN.
