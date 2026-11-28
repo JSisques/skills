@@ -1,0 +1,39 @@
+{
+  "name": "@jsisques/skills",
+  "version": "0.1.0",
+  "description": "Personal agent skills and a CLI to install them into OpenCode, Claude Code, Codex and .agents",
+  "type": "module",
+  "license": "Apache-2.0",
+  "author": "JSisques",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JSisques/skills.git"
+  },
+  "homepage": "https://github.com/JSisques/skills#readme",
+  "bugs": "https://github.com/JSisques/skills/issues",
+  "keywords": [
+    "skills",
+    "agent-skills",
+    "opencode",
+    "claude-code",
+    "codex"
+  ],
+  "bin": {
+    "jsisques-skills": "bin/cli.js"
+  },
+  "exports": "./src/index.js",
+  "files": [
+    "bin",
+    "src",
+    "skills"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
