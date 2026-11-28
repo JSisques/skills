@@ -9,7 +9,7 @@ metadata:
 
 ## Activation Contract
 
-Use when the user wants to create, rebuild, or improve their general CV. Not for tailoring a CV to a specific job offer or client (separate skill), and not for LinkedIn (use `linkedin-profile-optimizer`).
+Use when the user wants to create, rebuild, or improve their general CV. Not for tailoring a CV to a specific job offer or client (use `cv-tailor`), and not for LinkedIn (use `linkedin-profile-optimizer`).
 
 ## Hard Rules
 
