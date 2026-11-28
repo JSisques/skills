@@ -20,7 +20,7 @@ feat/fix commits merged to main
 
 ## One-time setup
 
-- [ ] **Publish 0.0.0 by hand** (trusted publishing can only be configured for a package that exists). The manifest starts at `0.0.0`, so the first release PR after merging `feat:` commits is `0.1.0`:
+- [ ] **Publish 0.0.0 by hand** (trusted publishing can only be configured for a package that exists). release-please finds no previous release tag, so its first release PR uses `initial-version` (`0.1.0`) from `release-please-config.json`; without it, release-please defaults to `1.0.0`:
   ```bash
   npm login
   npm publish --access public
@@ -35,5 +35,5 @@ feat/fix commits merged to main
 |------|------|
 | `.github/workflows/ci.yml` | Tests on Ubuntu and Windows, Node 22 and 24, plus `npm pack --dry-run` |
 | `.github/workflows/release.yml` | release-please + npm publish |
-| `release-please-config.json` | Release type `node`, changelog path, pre-1.0 bump rules |
+| `release-please-config.json` | Release type `node`, changelog path, pre-1.0 bump rules, `initial-version`, tags as `vX.Y.Z` |
 | `.release-please-manifest.json` | Last released version |
