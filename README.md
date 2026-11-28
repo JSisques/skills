@@ -1,0 +1,34 @@
+# @jsisques/skills
+
+Personal agent skills, versioned in one place and installable into OpenCode, Claude Code, Codex, or any tool that reads `.agents/skills`.
+
+## Quick path
+
+```bash
+npx @jsisques/skills list
+npx @jsisques/skills add socratic-method --agent opencode,claude
+npx @jsisques/skills add --all --agent all --project
+```
+
+Each skill is a directory copied as-is into the agent's skills folder. See [docs/cli.md](docs/cli.md) for every option and target path.
+
+## Skills
+
+| Skill | Use it for |
+|-------|------------|
+| `atomic-task-decomposition` | Splitting large work into atomic units inside an ODD feature document |
+| `branch-pr` | Preparing a branch and opening a conventional GitHub PR |
+| `branch-pr-preparer` | Approval-gated branch + PR drafting on top of `branch-pr` |
+| `github-repo-setup` | Baseline GitHub settings: squash merge, branch protection, required checks |
+| `linkedin-copywriter` | Personal-brand LinkedIn posts for a developer/architect |
+| `pr-convention-review` | Reviewing a PR against team conventions, publishing only after approval |
+| `pr-review` | Reviewing a GitHub PR and publishing comments with `gh` after approval |
+| `socratic-method` | Learning through guided questions instead of direct answers |
+
+## Documentation
+
+- [docs/](docs/README.md): architecture, CLI, authoring skills, releases.
+
+## License
+
+[Apache-2.0](LICENSE)
