@@ -1,13 +1,13 @@
 /* Single-column, ATS-friendly A4 print style for cv.*.html */
 @page {
   size: A4;
-  margin: 16mm 18mm;
+  margin: 12mm 16mm;
 }
 
 html {
   font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  font-size: 10.5pt;
-  line-height: 1.4;
+  font-size: 10pt;
+  line-height: 1.35;
   color: #1a1a1a;
 }
 
@@ -32,12 +32,12 @@ h2 {
   letter-spacing: 0.04em;
   border-bottom: 1px solid #999;
   padding-bottom: 2pt;
-  margin: 12pt 0 6pt;
+  margin: 10pt 0 5pt;
 }
 
 h3 {
-  font-size: 10.5pt;
-  margin: 8pt 0 0;
+  font-size: 10pt;
+  margin: 7pt 0 0;
 }
 
 h3 + p {
