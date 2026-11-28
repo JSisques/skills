@@ -34,6 +34,16 @@ Do NOT activate when:
 - The user only asks a factual question about a PR, such as its status, author, or CI result. Answer it directly with `gh` and do not run a full review.
 - The URL points to a GitLab, Bitbucket, or other non-GitHub host. Say that this skill only supports GitHub.
 
+## Writing style
+
+Load the `natural-writing` skill before drafting any text (install it with `npx @jsisques/skills add natural-writing` if it is missing). Without it, apply at least:
+
+- No invented facts; one concrete fact beats any adjective.
+- No em dashes (—) or en dashes (–).
+- No AI vocabulary: potenciar, impulsar, clave, crucial, apasionado, proactivo; delve, leverage, robust, seamless, showcase.
+- No formula rhythms: forced triplets, "no es X, es Y", staccato fragments, "¿El resultado?", trailing gerund analysis, generic closers.
+- Sentence-case Spanish headings, no emoji bullets, no chat residue ("Aquí tienes", "Espero que te sirva").
+
 ## Instructions
 
 ### 1. Resolve the target

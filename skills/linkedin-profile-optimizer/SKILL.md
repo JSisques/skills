@@ -22,6 +22,16 @@ Use when the user asks to optimize, rewrite, or review their own LinkedIn profil
 - Tech stack is supporting evidence, never the lead.
 - LinkedIn blocks automated fetching: ask the user to paste profile text or a CV; never scrape or bypass.
 
+## Writing style
+
+Load the `natural-writing` skill before drafting any text (install it with `npx @jsisques/skills add natural-writing` if it is missing). Without it, apply at least:
+
+- No invented facts; one concrete fact beats any adjective.
+- No em dashes (—) or en dashes (–).
+- No AI vocabulary: potenciar, impulsar, clave, crucial, apasionado, proactivo; delve, leverage, robust, seamless, showcase.
+- No formula rhythms: forced triplets, "no es X, es Y", staccato fragments, "¿El resultado?", trailing gerund analysis, generic closers.
+- Sentence-case Spanish headings, no emoji bullets, no chat residue ("Aquí tienes", "Espero que te sirva").
+
 ## Decision Gates
 
 | Situation | Action |
