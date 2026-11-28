@@ -21,6 +21,7 @@ Each skill is a directory copied as-is into the agent's skills folder. See [docs
 | `branch-pr-preparer` | Approval-gated branch + PR drafting on top of `branch-pr` |
 | `github-repo-setup` | Baseline GitHub settings: squash merge, branch protection, required checks |
 | `linkedin-copywriter` | Personal-brand LinkedIn posts for a developer/architect |
+| `linkedin-profile-optimizer` | Rewriting LinkedIn profile sections with verifiable facts for recruiters and clients |
 | `pr-convention-review` | Reviewing a PR against team conventions, publishing only after approval |
 | `pr-review` | Reviewing a GitHub PR and publishing comments with `gh` after approval |
 | `socratic-method` | Learning through guided questions instead of direct answers |
