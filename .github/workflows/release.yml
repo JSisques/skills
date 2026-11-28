@@ -18,8 +18,8 @@ jobs:
       - id: release
         uses: googleapis/release-please-action@v4
         with:
-          # A PAT lets CI run on the release PR; GITHUB_TOKEN events do not trigger workflows.
-          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
+          # PAT, not GITHUB_TOKEN: events from GITHUB_TOKEN do not trigger CI on the release PR.
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 

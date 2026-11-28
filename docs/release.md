@@ -26,8 +26,7 @@ feat/fix commits merged to main
   npm publish --access public
   ```
 - [ ] **Trusted publisher** on npmjs.com → package settings → Trusted publishing → GitHub Actions: owner `JSisques`, repo `skills`, workflow `release.yml`. No `NPM_TOKEN` secret is needed after this.
-- [ ] **GitHub → Settings → Actions → General**: enable "Allow GitHub Actions to create and approve pull requests" so release-please can open its PR.
-- [ ] **Optional `RELEASE_PLEASE_TOKEN` secret** (fine-grained PAT with contents + pull requests write on this repo). Without it the release PR is created with `GITHUB_TOKEN`, which does not trigger CI, so required checks never run on it.
+- [x] **`RELEASE_PLEASE_TOKEN` secret** (required): fine-grained PAT scoped to this repo with Contents and Pull requests read/write. release-please opens the release PR with it, so CI runs on that PR and the required checks can pass. `GITHUB_TOKEN` is not used, so "Allow GitHub Actions to create and approve pull requests" can stay off. When the PAT expires, the release job fails: rotate it with `gh secret set RELEASE_PLEASE_TOKEN --repo JSisques/skills`.
 - [ ] **Repo baseline** with the `github-repo-setup` skill: squash merge only, delete branches on merge, `main` protected with the CI checks required.
 
 ## Files
