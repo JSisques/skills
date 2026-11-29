@@ -4,15 +4,63 @@
 
 Personal agent skills, versioned in one place and installable into OpenCode, Claude Code, Codex, or any tool that reads `.agents/skills`.
 
-## Quick path
+## Quick start
 
 ```bash
 npx @jsisques/skills list
-npx @jsisques/skills add socratic-method --agent opencode,claude
-npx @jsisques/skills add --all --agent all --project
+npx @jsisques/skills add --all --agent all
 ```
 
-Each skill is a directory copied as-is into the agent's skills folder. See [docs/cli.md](docs/cli.md) for every option and target path.
+Each skill is a directory copied as-is into the agent's skills folder.
+
+## Usage
+
+Requires Node.js 22 or later. There is nothing to install: `npx` fetches the CLI when you run it.
+
+### Install skills
+
+Name the skills and the agents they are for. `--agent` is required.
+
+```bash
+# One skill for Claude Code
+npx @jsisques/skills add socratic-method --agent claude
+
+# Several skills for OpenCode and Claude Code
+npx @jsisques/skills add pr-review branch-pr --agent opencode,claude
+
+# Every skill for every agent
+npx @jsisques/skills add --all --agent all
+```
+
+| `--agent` | Installs into (global) |
+|-----------|------------------------|
+| `opencode` | `~/.config/opencode/skills` |
+| `claude` | `~/.claude/skills` |
+| `codex` | `~/.codex/skills` |
+| `agents` | `~/.agents/skills` |
+| `all` | All of the above |
+
+Global installs apply to every project. Add `--project` to install into the current directory instead (`.opencode/skills`, `.claude/skills`, `.agents/skills`).
+
+### Update
+
+`add` skips a skill that is already installed. Use `--force` to replace it with the latest published version:
+
+```bash
+npx @jsisques/skills@latest add --all --agent all --force
+```
+
+### Uninstall
+
+```bash
+npx @jsisques/skills remove pr-review --agent claude
+```
+
+### Troubleshooting
+
+`npm error notarget No matching version found` right after a release means npm is using cached registry data. Retry with `npx --prefer-online @jsisques/skills list`.
+
+See [docs/cli.md](docs/cli.md) for environment variable overrides and exit codes.
 
 ## Skills
 
