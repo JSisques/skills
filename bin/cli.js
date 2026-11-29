@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util';
 import { readFileSync } from 'node:fs';
-import { AGENTS, listSkills, resolveTargets, addSkill, removeSkill } from '../src/index.js';
+import { AGENTS, listSkills, resolveTargets, addSkill, removeSkill, updateSkill } from '../src/index.js';
 
 const BIN = 'jsisques-skills';
 const AGENT_NAMES = Object.keys(AGENTS);
@@ -11,12 +11,13 @@ const HELP = `Usage: ${BIN} <command> [options]
 Commands:
   list                         List the bundled skills
   add <skill...>               Install skills for one or more agents
+  update [skill...]            Replace installed skills with this version (all installed ones by default)
   remove <skill...>            Uninstall skills from one or more agents
 
 Options:
-  -a, --agent <names>          Comma-separated: ${AGENT_NAMES.join(', ')}, or all (required by add/remove)
+  -a, --agent <names>          Comma-separated: ${AGENT_NAMES.join(', ')}, or all (required by add/update/remove)
   -p, --project                Use the project directory (cwd) instead of the global one
-      --all                    add/remove every bundled skill
+      --all                    add/update/remove every bundled skill
   -f, --force                  add: overwrite a skill that is already installed
   -h, --help                   Show this help
   -v, --version                Show the version
@@ -24,6 +25,7 @@ Options:
 Examples:
   npx @jsisques/skills add socratic-method --agent opencode,claude
   npx @jsisques/skills add --all --agent all --project
+  npx @jsisques/skills@latest update --agent all
 `;
 
 class UsageError extends Error {}
@@ -99,6 +101,25 @@ function main(argv) {
               : `${name} is not installed at ${result.path}`);
           }
         }
+      }
+      return;
+    }
+    case 'update': {
+      const agents = parseAgents(values.agent);
+      const named = names.length > 0 && !values.all;
+      const skills = named ? parseSkills(names, false) : listSkills().map((skill) => skill.dir);
+      for (const target of resolveTargets(agents, { project: values.project })) {
+        let updated = 0;
+        for (const name of skills) {
+          const result = updateSkill(name, target);
+          if (result.status === 'updated') {
+            updated += 1;
+            console.log(`updated ${name} -> ${result.path}`);
+          } else if (named) {
+            console.log(`${name} is not installed at ${result.path} (use add)`);
+          }
+        }
+        if (!named && updated === 0) console.log(`no bundled skills installed at ${target}`);
       }
       return;
     }

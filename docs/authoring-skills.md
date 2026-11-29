@@ -40,4 +40,4 @@ Everything inside `skills/<name>/` is copied on install, so keep it self-contain
 
 ## Syncing with a local install
 
-The repo is the source of truth. After editing a skill here, reinstall it with `--force`; do not edit the installed copy in `~/.config/opencode/skills` and forget to bring it back.
+The repo is the source of truth. After editing a skill here, reinstall it with `node bin/cli.js update <name> -a <agent>`; do not edit the installed copy in `~/.config/opencode/skills` and forget to bring it back.

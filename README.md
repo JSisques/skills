@@ -44,11 +44,17 @@ Global installs apply to every project. Add `--project` to install into the curr
 
 ### Update
 
-`add` skips a skill that is already installed. Use `--force` to replace it with the latest published version:
+`update` replaces the skills you already have with the latest published version. It never installs a skill you did not add.
 
 ```bash
-npx @jsisques/skills@latest add --all --agent all --force
+# Every installed skill, for every agent
+npx @jsisques/skills@latest update --agent all
+
+# Only some skills
+npx @jsisques/skills@latest update pr-review branch-pr --agent claude
 ```
+
+Use `@latest` so `npx` does not reuse an older cached copy of the CLI. `add` skips a skill that is already installed unless you pass `--force`.
 
 ### Uninstall
 
