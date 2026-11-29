@@ -25,6 +25,15 @@ test('skills that load another bundled skill by name can find it in the catalog'
   }
 });
 
+test('install commands quoted in a SKILL.md pass the required --agent option', () => {
+  for (const dir of dirs) {
+    const text = readFileSync(join(SKILLS_DIR, dir, 'SKILL.md'), 'utf8');
+    for (const [command] of text.matchAll(/npx @jsisques\/skills(@\S+)? (add|remove|update)\b[^`\n]*/g)) {
+      assert.match(command, /\s(--agent|-a)\s/, `${dir}: \`${command}\` is missing --agent`);
+    }
+  }
+});
+
 test('every SKILL.md has frontmatter whose name matches its directory and a description', () => {
   const skills = listSkills();
   assert.equal(skills.length, dirs.length);

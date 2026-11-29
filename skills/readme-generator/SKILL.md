@@ -23,7 +23,7 @@ Use when the user wants a `README.md` created from scratch or an existing one im
 
 ## Writing style
 
-Load the `natural-writing` skill before drafting any text (install it with `npx @jsisques/skills add natural-writing` if it is missing). Without it, apply at least:
+Load the `natural-writing` skill before drafting any text (if it is missing, install it with `npx @jsisques/skills add natural-writing --agent <agent>`, where `<agent>` is `opencode`, `claude`, `codex`, `agents`, or `all`). Without it, apply at least:
 
 - No invented facts; one concrete fact beats any adjective.
 - No em dashes (—) or en dashes (–).
