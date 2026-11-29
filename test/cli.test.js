@@ -138,6 +138,63 @@ test('remove deletes an installed skill and reports missing ones', () => {
   assert.match(result.stdout, /socratic-method is not installed at /);
 });
 
+test('update with no skill names replaces every installed skill and installs nothing new', () => {
+  const target = join(home, '.claude', 'skills');
+  run('add', 'socratic-method', 'branch-pr', '--agent', 'claude');
+  writeFileSync(join(target, 'socratic-method', 'SKILL.md'), 'stale');
+  writeFileSync(join(target, 'branch-pr', 'SKILL.md'), 'stale');
+
+  const result = run('update', '--agent', 'claude');
+  assert.equal(result.status, 0, result.stderr);
+  assert.notEqual(readFileSync(join(target, 'socratic-method', 'SKILL.md'), 'utf8'), 'stale');
+  assert.notEqual(readFileSync(join(target, 'branch-pr', 'SKILL.md'), 'utf8'), 'stale');
+  assert.equal(result.stdout.match(/^updated /gm).length, 2);
+  assert.ok(!existsSync(join(target, 'pr-review')), 'update must not install skills that were not installed');
+});
+
+test('update only touches the named skills and reports named ones that are not installed', () => {
+  const target = join(home, '.claude', 'skills');
+  run('add', 'socratic-method', 'branch-pr', '--agent', 'claude');
+  writeFileSync(join(target, 'socratic-method', 'SKILL.md'), 'stale');
+  writeFileSync(join(target, 'branch-pr', 'SKILL.md'), 'stale');
+
+  const result = run('update', 'socratic-method', 'pr-review', '--agent', 'claude');
+  assert.equal(result.status, 0, result.stderr);
+  assert.notEqual(readFileSync(join(target, 'socratic-method', 'SKILL.md'), 'utf8'), 'stale');
+  assert.equal(readFileSync(join(target, 'branch-pr', 'SKILL.md'), 'utf8'), 'stale');
+  assert.match(result.stdout, /updated socratic-method -> /);
+  assert.match(result.stdout, /pr-review is not installed at .* \(use add\)/);
+  assert.ok(!existsSync(join(target, 'pr-review')));
+});
+
+test('update --project works on the current directory', () => {
+  run('add', 'pr-review', '--agent', 'opencode', '--project');
+  const file = join(cwd, '.opencode', 'skills', 'pr-review', 'SKILL.md');
+  writeFileSync(file, 'stale');
+  const result = run('update', '--agent', 'opencode', '--project');
+  assert.equal(result.status, 0, result.stderr);
+  assert.notEqual(readFileSync(file, 'utf8'), 'stale');
+});
+
+test('update reports when no bundled skill is installed in a target', () => {
+  const result = run('update', '--agent', 'claude');
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /no bundled skills installed at /);
+});
+
+test('update requires --agent and rejects unknown skills', () => {
+  const missing = run('update');
+  assert.equal(missing.status, 1);
+  assert.match(missing.stderr, /Missing --agent/);
+  const unknown = run('update', 'nope', '--agent', 'claude');
+  assert.equal(unknown.status, 1);
+  assert.match(unknown.stderr, /Unknown skill: nope/);
+});
+
+test('help lists the update command', () => {
+  assert.match(run('--help').stdout, /^ {2}update \[skill\.\.\.\]/m);
+});
+
 test('an unknown command fails', () => {
   const result = run('publish');
   assert.equal(result.status, 1);

@@ -12,15 +12,16 @@ npx @jsisques/skills <command> [options]
 |---------|--------------|
 | `list` | Prints every bundled skill and its description |
 | `add <skill...>` | Copies skills into each target directory |
+| `update [skill...]` | Replaces installed skills with the copy bundled in this version. With no names (or `--all`) it updates every bundled skill already installed; it never installs a missing one |
 | `remove <skill...>` | Deletes those skills from each target directory |
 
 ## Options
 
 | Option | Meaning |
 |--------|---------|
-| `-a, --agent <names>` | Required by `add`/`remove`. Comma-separated `opencode`, `claude`, `codex`, `agents`, or `all` |
+| `-a, --agent <names>` | Required by `add`/`update`/`remove`. Comma-separated `opencode`, `claude`, `codex`, `agents`, or `all` |
 | `-p, --project` | Target the current directory instead of the global (user) directory |
-| `--all` | Act on every bundled skill instead of naming them |
+| `--all` | Act on every bundled skill instead of naming them (`update` does this by default) |
 | `-f, --force` | `add` only: replace a skill that is already installed |
 | `-h, --help` / `-v, --version` | Help and version |
 
@@ -44,8 +45,11 @@ npx @jsisques/skills add socratic-method -a opencode,claude
 # Everything, for every agent, inside the current repo
 npx @jsisques/skills add --all -a all --project
 
-# Update an installed skill to the published version
-npx @jsisques/skills@latest add pr-review -a claude --force
+# Update every installed skill to the latest published version
+npx @jsisques/skills@latest update -a all
+
+# Update one skill
+npx @jsisques/skills@latest update pr-review -a claude
 
 # Uninstall
 npx @jsisques/skills remove pr-review -a claude

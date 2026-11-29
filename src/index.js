@@ -65,6 +65,14 @@ export function addSkill(name, targetDir, { force = false, root = SKILLS_DIR } =
   return { status: 'added', path: dest };
 }
 
+/** Replaces an installed skill with the bundled copy; never installs a missing one. */
+export function updateSkill(name, targetDir, { root = SKILLS_DIR } = {}) {
+  const dest = join(targetDir, name);
+  if (!existsSync(dest)) return { status: 'missing', path: dest };
+  addSkill(name, targetDir, { force: true, root });
+  return { status: 'updated', path: dest };
+}
+
 export function removeSkill(name, targetDir) {
   const dest = join(targetDir, name);
   if (!existsSync(dest)) return { status: 'missing', path: dest };
