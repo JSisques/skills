@@ -53,6 +53,8 @@ Load the `natural-writing` skill before drafting any text (if it is missing, ins
 | A PR is ambiguous about user impact | Read its linked issues; still unclear, ask or leave it out and list it as skipped |
 | Everything in the range is internal | Say there are no user-facing changes; offer a one-line note instead of full notes |
 | No GitHub Release exists for `<to>` | Offer `gh release create <to> --verify-tag --notes-file <file>`; run it only after an explicit yes |
+| `<to>` is the first release (no older tag) | Use every commit reachable from `<to>` (`git log {to}` or `gh api "repos/{owner}/{repo}/commits?sha={to}&per_page=100" --paginate`) instead of the compare range; skip the `ahead` check |
+| The Release body is the generated changelog (release-please, semantic-release) | Replace it with the release notes; the technical detail stays in `CHANGELOG.md`, which the notes link |
 | The Release body already has hand-written text | Show the diff between the current and the new body; ask whether to replace or prepend |
 
 ## Execution Steps
@@ -94,10 +96,12 @@ Load the `natural-writing` skill before drafting any text (if it is missing, ins
 
 - {What no longer goes wrong, described as the user saw it.} (#{pr}, closes #{issue})
 
-**Full changelog:** https://github.com/{owner}/{repo}/compare/{from}...{to}
+**Full changelog:** https://github.com/{owner}/{repo}/blob/{to}/CHANGELOG.md
 ```
 
 Translate the headings when writing in another language. Drop any section with no items.
+
+The full changelog link points to the repository's `CHANGELOG.md` at the `<to>` tag. Only when that file does not exist at `<to>`, link the compare view instead: `https://github.com/{owner}/{repo}/compare/{from}...{to}`, or `https://github.com/{owner}/{repo}/commits/{to}` for a first release.
 
 ## Output Contract
 
