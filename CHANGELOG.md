@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.3.0](https://github.com/JSisques/skills/compare/v0.2.0...v0.3.0) (2026-11-30)
+
+
+### Features
+
+* **cli:** add update command to refresh installed skills ([#14](https://github.com/JSisques/skills/issues/14)) ([49fcb38](https://github.com/JSisques/skills/commit/49fcb38a1f092b3e934c92bfe485f91f6246c3ca))
+* **skills:** add release-notes skill ([#17](https://github.com/JSisques/skills/issues/17)) ([fe66f7d](https://github.com/JSisques/skills/commit/fe66f7d5f4bc77020f597ae0b0591f866fc4d731)), closes [#16](https://github.com/JSisques/skills/issues/16)
+
+
+### Bug Fixes
+
+* **skills:** pass --agent in the natural-writing install command ([#13](https://github.com/JSisques/skills/issues/13)) ([2c72c9b](https://github.com/JSisques/skills/commit/2c72c9bf1753f81b6c126c94db5992b7a9a4c553))
+
 ## [0.2.0](https://github.com/JSisques/skills/compare/v0.1.0...v0.2.0) (2026-11-28)
 
 

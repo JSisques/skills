@@ -1,6 +1,6 @@
 {
   "name": "@jsisques/skills",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Personal agent skills and a CLI to install them into OpenCode, Claude Code, Codex and .agents",
   "type": "module",
   "license": "Apache-2.0",
