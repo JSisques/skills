@@ -72,6 +72,7 @@ See [docs/cli.md](docs/cli.md) for environment variable overrides and exit codes
 
 | Skill | Use it for |
 |-------|------------|
+| `adr-writer` | Turning a decision, issue or PR into an ADR that follows the repository's convention, with supersede links and index updates |
 | `atomic-task-decomposition` | Splitting large work into atomic units inside an ODD feature document |
 | `branch-pr` | Preparing a branch and opening a conventional GitHub PR |
 | `branch-pr-preparer` | Approval-gated branch + PR drafting on top of `branch-pr` |
