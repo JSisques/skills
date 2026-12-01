@@ -85,6 +85,7 @@ See [docs/cli.md](docs/cli.md) for environment variable overrides and exit codes
 | `pr-review` | Reviewing a GitHub PR and publishing comments with `gh` after approval |
 | `readme-generator` | Writing or improving a repository README with badges built from real data |
 | `release-notes` | Turning the changelog, PRs and issues between two tags into plain-language release notes and a social post |
+| `script-writer` | Turning an idea or notes into a ready-to-record video script with camera directions, clip markers and estimated duration |
 | `socratic-method` | Learning through guided questions instead of direct answers |
 
 ## Documentation
