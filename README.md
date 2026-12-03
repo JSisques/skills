@@ -82,6 +82,7 @@ See [docs/cli.md](docs/cli.md) for environment variable overrides and exit codes
 | `linkedin-copywriter` | Personal-brand LinkedIn posts for a developer/architect |
 | `linkedin-profile-optimizer` | Rewriting LinkedIn profile sections with verifiable facts for recruiters and clients |
 | `natural-writing` | Writing or reviewing Spanish/English text so it does not read as AI-generated; loaded by the other writing skills |
+| `post-release-checks` | Keeping the checklist of what to verify on a server after a release is deployed, and archiving passed checks per version |
 | `pr-convention-review` | Reviewing a PR against team conventions, publishing only after approval |
 | `pr-review` | Reviewing a GitHub PR and publishing comments with `gh` after approval |
 | `readme-generator` | Writing or improving a repository README with badges built from real data |
