@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.4.0](https://github.com/JSisques/skills/compare/v0.3.0...v0.4.0) (2026-12-04)
+
+
+### Features
+
+* **skills:** add adr-writer skill ([#27](https://github.com/JSisques/skills/issues/27)) ([c921976](https://github.com/JSisques/skills/commit/c921976e3c8ea55594fda4310130f9210d604b53))
+* **skills:** add complaint-letter skill ([#39](https://github.com/JSisques/skills/issues/39)) ([9ab4b19](https://github.com/JSisques/skills/commit/9ab4b19be79337b0045ef198076604026b678d2c))
+* **skills:** add onboarding-guide ([#38](https://github.com/JSisques/skills/issues/38)) ([8507fe1](https://github.com/JSisques/skills/commit/8507fe1c5f9c95830e05a8705734e492f2519016))
+* **skills:** add post-release-checks skill ([#40](https://github.com/JSisques/skills/issues/40)) ([3f5a9f9](https://github.com/JSisques/skills/commit/3f5a9f96c7b0075f3da8c82d1741b6b5faf1d349))
+* **skills:** add script-writer skill ([#26](https://github.com/JSisques/skills/issues/26)) ([9b48eb6](https://github.com/JSisques/skills/commit/9b48eb66bbfc011206e99f118cf471fd169276c1)), closes [#25](https://github.com/JSisques/skills/issues/25)
+
+
+### Bug Fixes
+
+* **skills:** link CHANGELOG.md in release-notes template ([#18](https://github.com/JSisques/skills/issues/18)) ([af94ec3](https://github.com/JSisques/skills/commit/af94ec31c57c1009b01852cec71ff0fa09d016dc))
+
 ## [0.3.0](https://github.com/JSisques/skills/compare/v0.2.0...v0.3.0) (2026-11-30)
 
 
