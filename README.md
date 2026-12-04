@@ -76,6 +76,7 @@ See [docs/cli.md](docs/cli.md) for environment variable overrides and exit codes
 | `atomic-task-decomposition` | Splitting large work into atomic units inside an ODD feature document |
 | `branch-pr` | Preparing a branch and opening a conventional GitHub PR |
 | `branch-pr-preparer` | Approval-gated branch + PR drafting on top of `branch-pr` |
+| `complaint-letter` | Drafting a formal complaint to a company or public body with the facts, the applicable regulation, a concrete request and a response deadline |
 | `cv-builder` | Building a general ATS-friendly CV in Spanish and English (Markdown + PDF) |
 | `cv-tailor` | Adapting the master CV to a specific job offer, with a requirements match report |
 | `github-repo-setup` | Baseline GitHub settings: squash merge, branch protection, required checks |
