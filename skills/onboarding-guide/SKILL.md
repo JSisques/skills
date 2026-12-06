@@ -1,15 +1,24 @@
 ---
 name: onboarding-guide
-description: "Trigger: CONTRIBUTING.md, contributor guide, onboarding guide, guía de contribución, guía de onboarding, how to contribute, cómo contribuir, write contributing docs. Create a CONTRIBUTING.md from the repository's real structure and tooling: repository map, prerequisites, setup, everyday commands, conventions, releases and where decisions live, with every command taken from real scripts or config and unknowns left as explicit TODOs."
+description: "Trigger: CONTRIBUTING.md, contributor guide, onboarding guide, guía de contribución, guía de onboarding, how to contribute, cómo contribuir, write contributing docs. Create a CONTRIBUTING.md from the repository's real structure and tooling: repository map, prerequisites, setup, everyday commands, conventions, releases and where decisions live, with every command taken from real scripts or config and unknowns left as explicit TODOs. Update mode reviews an existing CONTRIBUTING.md and lists each section that no longer matches the code, with the evidence, without rewriting it unless the user approves."
 license: Apache-2.0
 metadata:
   author: "jsisques"
-  version: "1.0"
+  version: "1.1"
 ---
 
 ## Activation Contract
 
-Use when the user wants a new `CONTRIBUTING.md` (or an equivalent contributor or onboarding guide) for a repository that does not have one. Covers single packages and monorepos (pnpm, npm or yarn workspaces, Turborepo). Not for updating an existing `CONTRIBUTING.md`, writing a README (use `readme-generator`), recording a decision (use `adr-writer`), or changing CI, release or `.github/` configuration.
+Use when the user wants a new `CONTRIBUTING.md` (or an equivalent contributor or onboarding guide) for a repository that does not have one, or wants to check an existing one against the code. Covers single packages and monorepos (pnpm, npm or yarn workspaces, Turborepo). Not for writing a README (use `readme-generator`), recording a decision (use `adr-writer`), or changing CI, release or `.github/` configuration.
+
+## Modes
+
+| Mode | Applies when | Result |
+|------|--------------|--------|
+| Create | No contributor guide exists at the root, in `.github/` or in `docs/` | A new guide, drafted and written after approval (see Execution Steps) |
+| Update | A contributor guide already exists, or the user asks to review, audit, refresh or update one | A report of outdated sections with evidence; the file changes only after approval (see Update Mode) |
+
+Pick the mode from the repository, not from the wording: a request to "write a CONTRIBUTING.md" in a repository that already has one runs update mode, and says so. A request to update a guide that does not exist runs create mode, and says so.
 
 ## Inputs
 
@@ -30,7 +39,8 @@ Ask only for what the repository cannot answer, in one message.
 - Use the package manager the repository uses, detected from its lockfile and the `packageManager` field. Never mix managers in one guide.
 - Link to existing docs and ADRs instead of copying their content. Summarize in one line at most, then link.
 - Document commit, branch and PR conventions only when the repository defines them (config, template, docs or a CI check). When it does not, leave a TODO; do not infer a convention from the git log alone.
-- Never overwrite an existing `CONTRIBUTING.md`, `.github/CONTRIBUTING.md` or `docs/CONTRIBUTING.md`. Updating one is a separate task.
+- In create mode, never overwrite an existing `CONTRIBUTING.md`, `.github/CONTRIBUTING.md` or `docs/CONTRIBUTING.md`; switch to update mode instead.
+- In update mode, never rewrite, reformat or partially edit the existing guide until the user has seen the report and approved the specific changes. Approving the report is not approving a rewrite.
 - Write nothing to disk until the user has seen the full draft and said yes. Do not touch any file other than the guide.
 
 ## Writing style
@@ -73,7 +83,8 @@ When step 2 finds workspaces or Turborepo:
 
 | Situation | Action |
 |-----------|--------|
-| A contributor guide already exists (`CONTRIBUTING.md` at the root, in `.github/` or in `docs/`) | Say where it is and stop; updating it is out of scope for this skill |
+| A contributor guide already exists (`CONTRIBUTING.md` at the root, in `.github/` or in `docs/`) | Say where it is and run update mode on it; do not draft a new guide |
+| More than one contributor guide exists | List them and ask which one to review; stop and wait |
 | More than one lockfile or package manager | Show the evidence and ask which one is current; stop and wait |
 | A command appears in a doc but not in any script or config | Leave it out, or keep it with a TODO asking whether it still works |
 | CI runs a check with no matching local script | Document the exact CI command as the way to reproduce it locally, citing the workflow |
@@ -83,7 +94,7 @@ When step 2 finds workspaces or Turborepo:
 
 ## Execution Steps
 
-1. **Check for an existing guide.** Stop if one exists (see Decision Gates).
+1. **Check for an existing guide.** If one exists, follow Update Mode instead (see Decision Gates).
 2. **Run discovery** and keep the fact list with sources.
 3. **Load `natural-writing`.**
 4. **Draft the guide** from `assets/contributing-template.md`. Drop a section only when the repository has nothing for it and nothing is expected (for example no release process in an internal tool); otherwise keep it with a TODO.
@@ -107,3 +118,45 @@ The draft, before writing anything:
 4. The list of TODOs left in the guide, so the user can answer them now.
 
 After the yes: the path of the file written.
+
+## Update Mode
+
+Review an existing guide against the repository and report what no longer matches. The goal is a list of outdated sections with proof, not a new guide.
+
+### Steps
+
+1. **Read the guide** and split it into sections by heading. For each section, list its checkable claims: commands, script names, file and folder paths, links, tool and runtime versions, package manager, environment variables, CI checks, and conventions (commits, branches, PRs, releases).
+2. **Run discovery** (see Discovery and, when it applies, Monorepos) and keep the fact list with sources.
+3. **Check each claim** against the fact list:
+   - A command or script that no manifest, CI step or tool config defines any more.
+   - A path or relative link that points to a file or folder that does not exist.
+   - A version that differs from `engines`, a version file or the CI setup step.
+   - A package manager that differs from the lockfile or `packageManager`.
+   - A CI check, linter, test runner, hook or release tool the guide names that the repository no longer has, or one the repository has that the guide's section on that topic omits.
+   - A convention that contradicts the config that defines it (commitlint, PR template, release tooling).
+   - A repository map entry for a folder or workspace package that is gone, or a main folder or package the map is missing.
+4. **Classify each section** as `outdated` (at least one claim is contradicted), `unverifiable` (its claims have no source either way, such as team contacts or access steps), or `current`. A claim the repository can neither confirm nor deny is unverifiable, never outdated.
+5. **Show the report** (see Update Output Contract) and stop. Do not edit the file.
+6. **Propose changes only on request.** If the user asks for fixes, show each proposed change as a before and after excerpt per section, following the Hard Rules and Writing style for new text. Keep sections the user did not approve exactly as they are.
+7. **Apply only approved changes.** After an explicit yes, edit only the approved sections, leave every other line untouched, and show `git diff --stat` and `git status --short`. Do not commit unless the user asks.
+
+### Update Decision Gates
+
+| Situation | Action |
+|-----------|--------|
+| No section is outdated | Say so, list any unverifiable sections, and stop without proposing edits |
+| The evidence is ambiguous (two scripts could match, two lockfiles exist) | Report the section as unverifiable with both pieces of evidence; ask instead of guessing |
+| The user asks to rewrite the whole guide | Show the full proposed text first and wait for a yes; keep TODOs for unknowns |
+| The user approves only some sections | Change only those; leave the rest as they are |
+
+### Update Output Contract
+
+The report, before any edit:
+
+1. The path of the guide reviewed.
+2. A table of outdated sections, one row per contradicted claim: section heading, what the guide says (quoted), what the repository shows, and the evidence (file path, and line or key when it helps).
+3. The unverifiable sections and what would confirm each one.
+4. The current sections, by heading only.
+5. A closing question asking whether to propose changes for the outdated sections.
+
+After an approved edit: the path of the file changed and the sections that changed.
