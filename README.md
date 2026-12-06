@@ -80,6 +80,7 @@ See [docs/cli.md](docs/cli.md) for environment variable overrides and exit codes
 | `cv-builder` | Building a general ATS-friendly CV in Spanish and English (Markdown + PDF) |
 | `cv-tailor` | Adapting the master CV to a specific job offer, with a requirements match report |
 | `github-repo-setup` | Baseline GitHub settings: squash merge, branch protection, required checks |
+| `job-offer-analyzer` | Comparing a job posting with your CV: strong and partial matches, gaps, red and green signals, and questions for the recruiter |
 | `linkedin-copywriter` | Personal-brand LinkedIn posts for a developer/architect |
 | `linkedin-profile-optimizer` | Rewriting LinkedIn profile sections with verifiable facts for recruiters and clients |
 | `natural-writing` | Writing or reviewing Spanish/English text so it does not read as AI-generated; loaded by the other writing skills |
